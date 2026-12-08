@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range consists of 1, 2, and all larger positive finite cardinals, together with aleph zero.",
+      "clause": "cardinal-range",
+      "conclusion": "The same prescribed cardinal occurs in the concluding Cardinal.mk equality.",
+      "definitions": "The standard Cardinal order and its least infinite cardinal model the paper's range.",
+      "dependencies": "Cardinal arithmetic and order come from the pinned Mathlib import.",
+      "hypotheses": "Both bounds are inclusive, as in Question 3.32.",
+      "nonvacuity": "The cardinal range includes 1 and aleph zero.",
+      "quantifiers": "Each cardinal is quantified universally before choosing its witness set.",
+      "scope_and_credit": "Hooshmand states the range in Question 3.32 and Remark 3.30(2) on page 25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subset unbounded in either one of the two directions meets the boundedness clause.",
+      "clause": "real-unbounded-witness",
+      "conclusion": "The two conjuncts encode absence of joint boundedness and absence of countability.",
+      "definitions": "Real order boundedness means having both a lower and an upper bound.",
+      "dependencies": "BddBelow, BddAbove and Set.Countable use the standard Mathlib meanings.",
+      "hypotheses": "The witness must be unbounded and uncountable.",
+      "nonvacuity": "An interval gives uncountability, while a separate condition requires unboundedness.",
+      "quantifiers": "A real subset is chosen existentially for each admissible cardinal.",
+      "scope_and_credit": "Remark 3.30(2) and Question 3.32 supply the real ambient group and witness conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any two distinct members of an interval, the open interval between them is a valid witness.",
+      "clause": "interval",
+      "conclusion": "Every point strictly between the two endpoints belongs to A.",
+      "definitions": "Containing a nondegenerate real interval is equivalent to containing a nonempty open interval.",
+      "dependencies": "The argument uses the real order and Mathlib's Ioo interval notation.",
+      "hypotheses": "The endpoints satisfy the strict inequality l < u.",
+      "nonvacuity": "The strict inequality supplies a midpoint and the interval implies uncountability.",
+      "quantifiers": "The endpoints are existential real variables chosen for the same subset A.",
+      "scope_and_credit": "The paper's use of interval is nondegenerate in Theorem 3.29 and Question 3.32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any singleton B is admissible by real additive cancellation.",
+      "clause": "direct-addition",
+      "conclusion": "Equality of two sums requires equality of both coordinates.",
+      "definitions": "Directness is uniqueness of representation in the image of the addition map.",
+      "dependencies": "The multiplicative direct product definition specializes to addition in the real group.",
+      "hypotheses": "The factors are the two subtypes of real numbers determined by A and B.",
+      "nonvacuity": "A contains an open interval and hence has members for the direct sum test.",
+      "quantifiers": "Injectivity quantifies over any two pairs of elements of the given subsets.",
+      "scope_and_credit": "The direct product and right and left subfactor definitions are set out on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty B can be enlarged to a singleton and therefore fails maximality.",
+      "clause": "inclusion-maximality",
+      "conclusion": "IsSubfactor requires inclusion maximality among all injective-addition choices.",
+      "definitions": "If addition on A times C is injective, the reverse inclusion C ⊆ B gives equality.",
+      "dependencies": "The stability argument uses commutativity to identify maximal sets from both orders of addition.",
+      "hypotheses": "Both B and any proposed admissible extension use the same set A.",
+      "nonvacuity": "Unions of inclusion chains of injective-addition choices preserve injectivity, giving a maximal B.",
+      "quantifiers": "Each real superset C of a candidate B is tested for the same injectivity property.",
+      "scope_and_credit": "The inclusion condition records the subfactor definition on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A maximal B is nonempty, and the interval separates its translates so there are at most countably many.",
+      "clause": "attained-cardinality",
+      "conclusion": "The cardinality spectrum is the singleton {k}, so all four subindices are k, and the converse follows from infimum and supremum bounds.",
+      "definitions": "The four subindices are the infima and suprema over the two families of subfactor cardinalities.",
+      "dependencies": "Cardinal.mk counts the subtype B and the correspondence uses Definition 1.2 on page 4.",
+      "hypotheses": "The ambient group is abelian, so swapping the coordinates identifies both subfactor families.",
+      "nonvacuity": "The explicit existential conjunct makes the common cardinality attained.",
+      "quantifiers": "There is at least one maximal B and every such B for the same A has the specified cardinality.",
+      "scope_and_credit": "Question 3.32 asks for the common value |R:A|. The affirmative proof is credited to the fixed trureturing theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4afcdee6343fb0d89153c0c7d5362bcfafc0e9721be2712ce65176a8a4e04902",
+  "repository": "lean4human/L4H-20261208-003622-C95C-HooshmandQuestion332RealStableIndices",
+  "reviewer_operation": "site-review-UuGVMgVtPcQ0eNMcgWMZW_dWUvGwRUE8XSR1ZslT5No",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the arXiv v1 PDF and Question 3.32 in §3.2, following the subfactor definition on p. 1 and Definition 1.2 on p. 4. I compared the frozen README and Target.lean at the review coordinates, including both cardinal bounds, the real witness, its unboundedness, uncountability and interval, and actual subfactor existence and common cardinality. The proof of Theorem 3.29 supplies the cardinal upper bound and its bounded case has different witness hypotheses. Proposition 2.3 and Theorem 3.33 provide realizations without the required interval geometry. The full affirmative Lean result is a separate attribution to the cited trureturing revision.",
+  "source_digest": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a",
+  "target_id": "proposition"
+}
