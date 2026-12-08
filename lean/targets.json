@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003622-C95C-HooshmandQuestion332RealStableIndices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every cardinal $k$ with $1 \\le k \\le \\aleph_0$, does there exist an unbounded, uncountable subset $A \\subseteq \\mathbb{R}$ containing a nondegenerate interval such that $A$ is index stable and $|\\mathbb{R}:A|=k$? For a fixed $A$, a subfactor is a subset $B \\subseteq \\mathbb{R}$ maximal under inclusion among those for which addition $(a,b) \\mapsto a+b$ on $A\\times B$ is injective. The index condition means that such a $B$ exists and every such $B$ has cardinality $k$. Addition is commutative, so the left and right subfactors coincide.",
+          "title": "Hooshmand’s Question 3.32 on realizing stable indices of unbounded real sets containing an interval",
+          "value": "The question asks which stable indices occur when a real set must be unbounded and contain an interval. The interval bounds the cardinality of any disjoint family of translates by countability. Requiring the same size for every maximal family tests which indices can be realized under that geometric constraint."
+        },
+        "zh": {
+          "statement": "对每个满足 $1 \\le k \\le \\aleph_0$ 的基数 $k$，是否存在无界、不可数且含非退化区间的实数子集 $A \\subseteq \\mathbb{R}$，使得 $A$ 指标稳定且 $|\\mathbb{R}:A|=k$？固定 $A$ 后，若 $B \\subseteq \\mathbb{R}$ 使 $A\\times B$ 上的加法映射 $(a,b) \\mapsto a+b$ 为单射，且在所有具有此性质的集合中按包含关系极大，则称 $B$ 为 $A$ 的子因子。指标条件等价于至少存在一个这样的 $B$，且每个这样的 $B$ 的基数都等于 $k$。由于加法可交换，左、右子因子相同。",
+          "title": "Hooshmand 第 3.32 题：含区间的无界实数子集能实现哪些稳定指标？",
+          "value": "本题研究实数子集同时满足无界和含区间时可以实现哪些稳定指标。含区间使任意两两不交的平移族至多可数。进一步要求每个极大平移族的基数相同，从而得到这一几何条件下的指标实现问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "§3.2, Question 3.32, p. 25. Subfactors and index stability are defined on pp. 1 and 4 (§1.2, Definition 1.2).",
+        "path": "README.md",
+        "prior_credit": "Hooshmand posed Question 3.32 in arXiv:2604.08724v1. Theorem 3.29 gives the countable upper bound for sets containing an interval and the countably infinite index for bounded sets containing an interval. Proposition 2.3 and Theorem 3.33 realize finite indices for arbitrary real subsets without imposing the interval condition. The trureturing theorem cited in the references gives an affirmative Lean proof for the full question by constructing open witnesses unbounded above.",
+        "revision": "4054f04155b16fd8de4b89f2279c8cc8e2109b88",
+        "sha256": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a"
+      },
+      "state": "preparing",
+      "target_digest": "d7d6f12c774359ceaa4eca3b00de72b0f1573c9eda463703bcb853eae9ef8148"
+    }
+  }
 }
