@@ -24,6 +24,30 @@
           "value": "本题研究实数子集同时满足无界和含区间时可以实现哪些稳定指标。含区间使任意两两不交的平移族至多可数。进一步要求每个极大平移族的基数相同，从而得到这一几何条件下的指标实现问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite endpoint 1 and the infinite endpoint aleph zero are included. Joint order boundedness is excluded. The interval itself may be bounded.",
+        "correspondence": {
+          "conclusion": "For each such cardinal k, a witness has an actual maximal direct-addition set and all such sets have cardinality k.",
+          "correspondence": "Commutativity identifies left and right subfactors. The singleton cardinality spectrum is equivalent to its infimum and supremum both equalling k. Both title languages and the Lean file preserve the witness conditions.",
+          "definitions": "Page 1 defines subfactors by maximality of direct products. Definition 1.2 on page 4 defines the stable common value of four infima and suprema.",
+          "hypotheses": "The cardinal range is inclusive. The witness is a subset of the additive real group, is unbounded and uncountable, and contains a nondegenerate interval.",
+          "reviewer": "site-review-UuGVMgVtPcQ0eNMcgWMZW_dWUvGwRUE8XSR1ZslT5No",
+          "scope": "The target follows the full question as posed by Hooshmand. The fixed upstream proof establishes the affirmative answer by constructing open witnesses unbounded above.",
+          "source_statement": "Question 3.32 on page 25 of arXiv:2604.08724v1 asks whether every cardinal between 1 and aleph zero is the stable index of some unbounded uncountable real subset containing an interval."
+        },
+        "dependencies": "The target uses Mathlib.Analysis.Real.Cardinality. The meaning comes from Hooshmand's definitions on pp. 1 and 4. The later trureturing proof is separately cited at its immutable revision.",
+        "domains": "The witness and the maximal direct-addition sets are subsets of ℝ. Endpoints are real and k is a Cardinal.",
+        "evidence": {
+          "audit_sha256": "1dc9ba467896fb5baf192c6b2265e22e382f29d990a72c8b6e1615c06904adca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4afcdee6343fb0d89153c0c7d5362bcfafc0e9721be2712ce65176a8a4e04902"
+        },
+        "nonvacuity": "Strictly ordered endpoints witness a genuine interval. Existence of a subfactor is explicit and the cardinal's lower bound is 1.",
+        "preparer": "site-publication-4054f04155b16fd8de4b89f2279c8cc8e2109b88",
+        "reviewer": "site-review-UuGVMgVtPcQ0eNMcgWMZW_dWUvGwRUE8XSR1ZslT5No",
+        "source_sha256": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a",
+        "target_digest": "d7d6f12c774359ceaa4eca3b00de72b0f1573c9eda463703bcb853eae9ef8148"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "4054f04155b16fd8de4b89f2279c8cc8e2109b88",
         "sha256": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7d6f12c774359ceaa4eca3b00de72b0f1573c9eda463703bcb853eae9ef8148"
     }
   }

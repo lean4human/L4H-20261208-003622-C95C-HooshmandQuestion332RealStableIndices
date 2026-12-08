@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every cardinal $k$ with $1 \\le k \\le \\aleph_0$",
+      "id": "cardinal-range",
+      "lean_fragment": "∀ k : Cardinal, 1 ≤ k → k ≤ ℵ₀ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unbounded, uncountable subset $A \\subseteq \\mathbb{R}$",
+      "id": "real-unbounded-witness",
+      "lean_fragment": "∃ A : Set ℝ, ¬ (BddBelow A ∧ BddAbove A) ∧ ¬ A.Countable",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nondegenerate interval can be expressed as $(l,u)\\subseteq A$ with $l<u$.",
+      "id": "interval",
+      "lean_fragment": "(∃ l u : ℝ, l < u ∧ Ioo l u ⊆ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "addition $(a,b) \\mapsto a+b$ on $A\\times B$ is injective",
+      "id": "direct-addition",
+      "lean_fragment": "Function.Injective (fun p : A × B => (p.1 : ℝ) + (p.2 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximal under inclusion",
+      "id": "inclusion-maximality",
+      "lean_fragment": "∀ C : Set ℝ, B ⊆ C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such a $B$ exists and every such $B$ has cardinality $k$",
+      "id": "attained-cardinality",
+      "lean_fragment": "(∃ B : Set ℝ, Hooshmand332.IsSubfactor A B) ∧\n      ∀ B : Set ℝ, Hooshmand332.IsSubfactor A B → Cardinal.mk B = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4054f04155b16fd8de4b89f2279c8cc8e2109b88",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes the original existence question and the universal cardinality of maximal direct additions. The cited trureturing theorem constructs witnesses for the entire range.",
+      "credit": "Mohammad Hadi Hooshmand posed Question 3.32 in §3.2 of arXiv:2604.08724v1. Theorem 3.29 gives the upper bound and settles the bounded interval case.",
+      "motivation": "An interval limits the size of a disjoint translate family to a countable cardinal. The question asks which sizes can occur uniformly across all maximal families when the real set is unbounded.",
+      "statement": "For every cardinal $k$ with $1 \\le k \\le \\aleph_0$, does there exist an unbounded, uncountable subset $A \\subseteq \\mathbb{R}$ containing a nondegenerate interval such that $A$ is index stable and $|\\mathbb{R}:A|=k$? For a fixed $A$, a subfactor is a subset $B \\subseteq \\mathbb{R}$ maximal under inclusion among those for which addition $(a,b) \\mapsto a+b$ on $A\\times B$ is injective. The index condition means that such a $B$ exists and every such $B$ has cardinality $k$. Addition is commutative, so the left and right subfactors coincide.",
+      "title": "Hooshmand’s Question 3.32 on realizing stable indices of unbounded real sets containing an interval"
+    },
+    "zh": {
+      "contribution": "形式命题保留原题的见证条件、子因子存在性和统一基数。所引 trureturing 定理覆盖题设的全部基数。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 第 3.2 节提出第 3.32 题。定理 3.29 给出上界并处理含区间的有界集合。",
+      "motivation": "含非退化区间的实数集，其两两不交平移族至多可数。原题问无界实数集的所有极大平移族能否统一实现每个指定基数。",
+      "statement": "对每个满足 $1 \\le k \\le \\aleph_0$ 的基数 $k$，是否存在无界、不可数且含非退化区间的实数子集 $A \\subseteq \\mathbb{R}$，使得 $A$ 指标稳定且 $|\\mathbb{R}:A|=k$？固定 $A$ 后，若 $B \\subseteq \\mathbb{R}$ 使 $A\\times B$ 上的加法映射 $(a,b) \\mapsto a+b$ 为单射，且在所有具有此性质的集合中按包含关系极大，则称 $B$ 为 $A$ 的子因子。指标条件等价于至少存在一个这样的 $B$，且每个这样的 $B$ 的基数都等于 $k$。由于加法可交换，左、右子因子相同。",
+      "title": "Hooshmand 第 3.32 题：含区间的无界实数子集能实现哪些稳定指标？"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003622-C95C-HooshmandQuestion332RealStableIndices",
+  "review_scope": {
+    "boundary_cases": "The finite endpoint 1 and the infinite endpoint aleph zero are included. Joint order boundedness is excluded. The interval itself may be bounded.",
+    "correspondence": {
+      "conclusion": "For each such cardinal k, a witness has an actual maximal direct-addition set and all such sets have cardinality k.",
+      "correspondence": "Commutativity identifies left and right subfactors. The singleton cardinality spectrum is equivalent to its infimum and supremum both equalling k. Both title languages and the Lean file preserve the witness conditions.",
+      "definitions": "Page 1 defines subfactors by maximality of direct products. Definition 1.2 on page 4 defines the stable common value of four infima and suprema.",
+      "hypotheses": "The cardinal range is inclusive. The witness is a subset of the additive real group, is unbounded and uncountable, and contains a nondegenerate interval.",
+      "reviewer": "site-review-UuGVMgVtPcQ0eNMcgWMZW_dWUvGwRUE8XSR1ZslT5No",
+      "scope": "The target follows the full question as posed by Hooshmand. The fixed upstream proof establishes the affirmative answer by constructing open witnesses unbounded above.",
+      "source_statement": "Question 3.32 on page 25 of arXiv:2604.08724v1 asks whether every cardinal between 1 and aleph zero is the stable index of some unbounded uncountable real subset containing an interval."
+    },
+    "dependencies": "The target uses Mathlib.Analysis.Real.Cardinality. The meaning comes from Hooshmand's definitions on pp. 1 and 4. The later trureturing proof is separately cited at its immutable revision.",
+    "domains": "The witness and the maximal direct-addition sets are subsets of ℝ. Endpoints are real and k is a Cardinal.",
+    "nonvacuity": "Strictly ordered endpoints witness a genuine interval. Existence of a subfactor is explicit and the cardinal's lower bound is 1.",
+    "preparer": "site-publication-4054f04155b16fd8de4b89f2279c8cc8e2109b88",
+    "reviewer": "site-review-UuGVMgVtPcQ0eNMcgWMZW_dWUvGwRUE8XSR1ZslT5No",
+    "source_sha256": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a",
+    "target_digest": "d7d6f12c774359ceaa4eca3b00de72b0f1573c9eda463703bcb853eae9ef8148"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "§3.2, Question 3.32, p. 25. Subfactors and index stability are defined on pp. 1 and 4 (§1.2, Definition 1.2).",
+    "path": "README.md",
+    "prior_credit": "Hooshmand posed Question 3.32 in arXiv:2604.08724v1. Theorem 3.29 gives the countable upper bound for sets containing an interval and the countably infinite index for bounded sets containing an interval. Proposition 2.3 and Theorem 3.33 realize finite indices for arbitrary real subsets without imposing the interval condition. The trureturing theorem cited in the references gives an affirmative Lean proof for the full question by constructing open witnesses unbounded above.",
+    "revision": "4054f04155b16fd8de4b89f2279c8cc8e2109b88",
+    "sha256": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a"
+  },
+  "source_digest": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a",
+  "sources": {
+    "README.md": {
+      "sha256": "f3adb301a28f4d87b1e97528f983a80d17ac03ee9b61a3184fc8531321e1ce2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Cardinality\n\n/-- In the additive real group, a subfactor is an inclusion-maximal set\nwhose translates of A are pairwise disjoint. -/\ndef Hooshmand332.IsSubfactor (A B : Set ℝ) : Prop :=\n  Function.Injective (fun p : A × B => (p.1 : ℝ) + (p.2 : ℝ)) ∧\n    ∀ C : Set ℝ, B ⊆ C →\n      Function.Injective (fun p : A × C => (p.1 : ℝ) + (p.2 : ℝ)) → C ⊆ B\n\nopen Cardinal Set\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : Cardinal, 1 ≤ k → k ≤ ℵ₀ →\n    ∃ A : Set ℝ, ¬ (BddBelow A ∧ BddAbove A) ∧ ¬ A.Countable ∧\n      (∃ l u : ℝ, l < u ∧ Ioo l u ⊆ A) ∧\n      (∃ B : Set ℝ, Hooshmand332.IsSubfactor A B) ∧\n      ∀ B : Set ℝ, Hooshmand332.IsSubfactor A B → Cardinal.mk B = k\n",
+    "state": "preparing",
+    "target_digest": "d7d6f12c774359ceaa4eca3b00de72b0f1573c9eda463703bcb853eae9ef8148"
+  },
+  "target_id": "proposition"
+}
